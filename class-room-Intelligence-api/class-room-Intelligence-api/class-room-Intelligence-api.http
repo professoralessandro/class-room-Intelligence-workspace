@@ -1,0 +1,6 @@
+@class_room_Intelligence_api_HostAddress = http://localhost:5241
+
+GET {{class_room_Intelligence_api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
