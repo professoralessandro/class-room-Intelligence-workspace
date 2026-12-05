@@ -1,0 +1,15 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>class_room_Intelligence.Infrastructure</RootNamespace>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\class-room-Intelligence.Application\class-room-Intelligence.Application.csproj" />
+    <ProjectReference Include="..\class-room-Intelligence.Domain\class-room-Intelligence.Domain.csproj" />
+  </ItemGroup>
+
+</Project>
