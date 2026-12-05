@@ -1,0 +1,88 @@
+
+# ============================================================================
+# VISUAL STUDIO E .NET BUILD (cache e arquivos gerados)
+# ============================================================================
+.vs/
+bin/
+obj/
+*.user
+*.suo
+*.sln.docstates
+*.userprefs
+*.swp
+*.swo
+
+# Logs e artefatos do relay local do GPT4All
+relay-*.log
+build*.log
+
+# Logs de execucao da API e do dev server (reescritos a cada rodada local)
+backend-logs/
+api-err.log
+ng-err.log
+
+# Artefatos temporarios de QA no navegador (.qa-*.mjs, prints, PDFs, scripts de ambiente)
+.qa-*
+# HTTP residual de webhook usado em teste local (agora arquivado em docs/artefatos)
+.tmp-webhook.json
+
+# Skills locais instaladas no repositorio (copia de ~/.codegpt/skills)
+skills/
+
+# ============================================================================
+# SEGREDOS (BI-SEC-003). Nada abaixo pode entrar no Git.
+#
+# O .env e os appsettings.Development.json carregam senha do SQL Server, do
+# Postgres, a chave de assinatura do JWT e a senha de app do Gmail. Eles ficam
+# no disco (a API precisa deles para rodar) mas NAO no indice do Git.
+#
+# Os modelos publicos sao os *.example: copie, preencha e rode.
+# ============================================================================
+.env
+.env.*
+!.env.example
+# CI-ENV: o .env.ci carrega SO variaveis nao sensiveis (portas, usuarios,
+# namespace) e precisa ser versionado para o Jenkins usa-lo. Os segredos do
+# pipeline sao .env.ci.local / .env.ci.prod.local e continuam ignorados pela
+# regra .env.* acima -- nao ha negacao para eles de proposito.
+!.env.ci
+!.env.ci.example
+
+# Configuracao local por ambiente. O appsettings.json (sem sufixo) continua
+# versionado porque so tem defaults sem segredo; o Development e o Homolog
+# carregam credencial real e ficam fora.
+appsettings.Development.json
+appsettings.Homolog.json
+appsettings.Local.json
+appsettings.*.Local.json
+
+# Cofre de senhas (KeePassXC) e chaves de criptografia
+*.kdbx
+*.kdbx.key
+*.keyx
+*.pfx
+*.p12
+*.snk
+
+# Chaves do ASP.NET Data Protection (protegem a API key da Evolution no banco)
+DataProtectionKeys/
+
+
+# ============================================================================
+# KUBERNETES (k8s/)
+# ============================================================================
+# k8s/generated/ e gerado pelo scripts/k8s/20-criar-segredos.ps1 a partir do
+# .env: contem o Secret (stringData, senha em texto claro no disco) e os
+# ConfigMaps com os SQL. Nada disso entra no Git -- o .env ja esta ignorado e
+# e a fonte unica.
+k8s/generated/
+# Segredos gerados uma vez e reutilizados (FATURAMENTO_WEBHOOK_SECRET etc.).
+.env.secrets.local
+
+# kube/config: copia do kubeconfig gerado pelo Docker Desktop (contem o
+# certificado de CLIENTE do cluster, que e credencial). O _lib.ps1 copia para
+# ca justamente para o kubectl nao cair em localhost:6443 as cegas e falar com o
+# Jenkins quando o cluster esta desligado. Nao versionar.
+kube/
+# Logs/scripts auxiliares da compactacao do vhdx (space-reclaim.ps1).
+scripts/k8s/.logs/
